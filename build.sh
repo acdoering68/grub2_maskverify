@@ -1,0 +1,16 @@
+ export source_name="maskverify.c"
+ export modulename="maskverify"
+ # fill in according to you system
+ export grub2_source_base=../debian/grub/
+ export warning_gcc_options=" -Wall -W  -D_FILE_OFFSET_BITS=64  -Wall -W -Wshadow -Wpointer-arith -Wundef -Wchar-subscripts -Wcomment -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-zero -Wfloat-equal -Wformat-extra-args -Wformat-security -Wformat-y2k -Wimplicit -Wimplicit-function-declaration -Wimplicit-int -Wmain -Wmissing-braces -Wmissing-format-attribute -Wmultichar -Wparentheses -Wreturn-type -Wsequence-point -Wshadow -Wsign-compare -Wswitch -Wtrigraphs -Wunknown-pragmas -Wunused -Wunused-function -Wunused-label -Wunused-parameter -Wunused-value  -Wunused-variable -Wwrite-strings -Wnested-externs -Wstrict-prototypes -g -Wredundant-decls -Wmissing-prototypes -Wmissing-declarations  -Wextra -Wattributes -Wendif-labels -Winit-self -Wint-to-pointer-cast -Winvalid-pch -Wmissing-field-initializers -Wnonnull -Woverflow -Wvla -Wpointer-to-int-cast -Wstrict-aliasing -Wvariadic-macros -Wvolatile-register-var -Wpointer-sign -Wmissing-include-dirs -Wmissing-prototypes -Wmissing-declarations -Wformat=2"
+ export source_options="-DGRUB_FILE=\"$source_name\"  -MT ${modulename}.o -MD -MP -MF ${modulename}.Tpo -c -o ${modulename}.o  ${source_name}"
+ export build_format_options=" -Wa,-mx86-used-note=no -msoft-float -fno-omit-frame-pointer  -Wtrampolines -Werror   -DGRUB_HAS_PCI -ffreestanding"
+ export include_options=" -DHAVE_CONFIG_H -nostdinc -isystem /usr/lib/gcc/x86_64-linux-gnu/14/include  -I${grub2_source_base}/grub-core -I${grub2_source_base}/  -I${grub2_source_base}/include  -I${grub2_source_base}/grub-core/lib/libgcrypt-grub/src/ -I${grub2_source_base}/grub-core/lib/gnulib/  -I${grub2_source_base}/grub-core/lib/posix_wrap"
+ gcc  ${warning_gcc_options} ${build_format_options} ${include_options} ${source_options}
+ gcc  -Os   -ffreestanding   -no-pie -Wl,--build-id=none  -nostdlib -Wl,-N -Wl,-r   -o ${modulename}.module  ${modulename}.o
+ cp  ${modulename}.module  ../debian/grub/grub-core/${modulename}.mod
+ cd ../debian/grub
+ grub-mkimage --prefix /efi/boot -O x86_64-efi -o allneededmodsdeb   -d grub-core -v acpi afsplitter all_video archelp bitmap bitmap_scale bli boot btrfs bufio chain configfile cpuid crypto cryptodisk datetime disk diskfilter echo efifwsetup efi_gop efinet efi_uga ext2 extcmd fat f2fs font fshelp gcry_arcfour gcry_blowfish gcry_camellia gcry_cast5 gcry_crc gcry_des gcry_dsa gcry_idea gcry_md4 gcry_md5 gcry_rfc2268 gcry_rijndael gcry_rmd160 gcry_rsa gcry_seed gcry_serpent gcry_sha1 gcry_sha256 gcry_sha512 gcry_tiger gcry_twofish gcry_whirlpool gettext gfxmenu gfxterm gfxterm_background gzio halt help hfsplus iso9660 jpeg json keystatus linux loadenv loopback lsefi lsefimmap lsefisystab lssal luks luks2 lzopio mdraid09 mdraid1x memdisk minicmd mmap normal ntfs part_apple part_gpt part_msdos password_pbkdf2 pbkdf2 play priority_queue probe procfs raid5rec raid6rec reboot regexp relocator search search_fs_file search_fs_uuid search_label serial setjmp sleep smbios squash4 terminal terminfo test tpm trig true video video_bochs video_cirrus video_colors video_fb xzio zfscrypt zfsinfo zstd maskverify
+ cp allneededmodsdeb ../../masktpm_standalone
+ cd ../../masktpm_standalone
+
