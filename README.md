@@ -45,22 +45,35 @@ Any input on how to improve the building is welcome.
 
 For testing, a qemu-vm was used under debian, built with the following command:
 
-`virt-install \
-  --name "grub-test-trixie-jgru" \
-  --memory 1024 \
-  --vcpus 1 \
-  --machine q35 \
-  --disk path=/var/lib/images/grub-test-trixie.qcow2,bus=virtio \
-  --network bridge=br0,model=virtio \
-  --graphics none \
-  --tpm  emulator \
-  --os-variant debian13 \
-  --arch x86_64 \
-  --console pty,target_type=virtio \
-  --description "VM for GRUB and TPM testing from debootstrap" \
-  --boot uefi`
+` virt-install \
 
-For the command sequence in the example, the recorded strings (from `tpm2_eventlog /sys/kernel/security/tpm0/binary_bios_measurements | grep grub_cmd`):
+  --name "grub-test-trixie-jgru" \
+
+  --memory 1024 \
+ 
+  --vcpus 1 \
+  
+  --machine q35 \
+  
+  --disk path=/var/lib/images/grub-test-trixie.qcow2,bus=virtio \
+  
+  --network bridge=br0,model=virtio \
+  
+  --graphics none \
+  
+  --tpm  emulator \
+  
+  --os-variant debian13 \
+  
+  --arch x86_64 \
+  
+  --console pty,target_type=virtio \
+  
+  --description "VM for GRUB and TPM testing from debootstrap" \
+  
+  --boot uefi ` 
+
+For the command sequence in the example, the recorded strings (from tpm2_eventlog /sys/kernel/security/tpm0/binary_bios_measurements | grep grub_cmd):
 
 with masktpm and autoretry=2:
 
@@ -79,10 +92,11 @@ with masktpm and autoretry=2:
     String: "grub_cmd: insmod ext2\0"
     String: "grub_cmd: search --no-floppy --fs-uuid --set=root ed836c32-61ef-4152-ae28-4d62f01b84cd\0"
     String: "grub_cmd: linux /boot/vmlinuz-6.12.94+deb13-amd64 root=UUID=ed836c32-61ef-4152-ae28-4d62f01b84cd ro quiet\0"
-    String: "grub_cmd: initrd /boot\0"`
+    String: "grub_cmd: initrd /boot\0"` 
 
     Without the first maskverify command (which activates the mechanism, see below):
-    `    String: "grub_cmd: set comp=\0"
+    
+`    String: "grub_cmd: set comp=\0"
     String: "grub_cmd: maskverify ([012])xy\0"
     String: "grub_cmd: regexp --set comp ([012])x 2xy \0"
     String: "grub_cmd: set incd=exceeded\0"
