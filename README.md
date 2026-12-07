@@ -121,24 +121,24 @@ with masktpm and autoretry=2:
     String: "grub_cmd: boot\0"
 ```
 
-    As can be seen, in the two lines with regexp, that test and increment the autoretry variable, 
-    in the second case the variable value shows up, in the first it does not. 
-    Hence, with the maskverify command in effect, the registered lines are identical for values of 0,1, or 2 of the variable. 
-    Any other value would be registered and hence result in a different PCR value.
-    So the pattern used in maskverify defines precisely the values that are to be treated equally. 
+As can be seen, in the two lines with regexp, that test and increment the autoretry variable, 
+in the second case the variable value shows up, in the first it does not. 
+Hence, with the maskverify command in effect, the registered lines are identical for values of 0,1, or 2 of the variable. 
+Any other value would be registered and hence result in a different PCR value.
+So the pattern used in maskverify defines precisely the values that are to be treated equally. 
 
-    The maskverify command without parameter activates the mechanism. 
+The maskverify command without parameter activates the mechanism. 
 
-    grub2 uses a list of verifiers. Each verifier modules registers during initialization in this list, and the verifiers are than invoked by
-    grub2 when executing a command or file. 
-    The maskverifier does not register in the list during initialization. 
-    When invoked without parameter it searches the list of registered verifiers for the verifier named "tpm", and removes it from the list, and registers itself.
-    It maintains a pointer to the original verifier however, and for every invocation of the string verification command it checks whether a pattern is present, and if so 
-    the masking is applied and the original TPM-verifier invoked. For all other verifier calls the original verifier is called directly. 
+grub2 uses a list of verifiers. Each verifier modules registers during initialization in this list, and the verifiers are than invoked by
+grub2 when executing a command or file. 
+The maskverifier does not register in the list during initialization. 
+When invoked without parameter it searches the list of registered verifiers for the verifier named "tpm", and removes it from the list, and registers itself.
+It maintains a pointer to the original verifier however, and for every invocation of the string verification command it checks whether a pattern is present, and if so 
+the masking is applied and the original TPM-verifier invoked. For all other verifier calls the original verifier is called directly. 
  
-    Each pattern is applied only once, so it applies only to the subsequent command line.
-    There is an optional test command 
-    maskverifytest that reports which verifiers are registered and whether the original tpm verifier was found.
+Each pattern is applied only once, so it applies only to the subsequent command line.
+There is an optional test command 
+maskverifytest that reports which verifiers are registered and whether the original tpm verifier was found.
 
     
 
