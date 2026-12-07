@@ -14,7 +14,8 @@ Therefore, this command does not open up security risks if used correctly.
 
 ## Example:
 
-`maskverify
+```
+maskverify
 
 set comp=""
 maskverify "([012])xy"
@@ -33,7 +34,8 @@ if [ "${comp}"]; then
  linux  /boot/vmlinuz-6.12.94+deb13-amd64 root=UUID=ed836c32-61ef-4152-ae28-4d62f01b84cd ro  quiet
  initrd /boot/initrd.img-6.12.94+deb13-amd64
  boot
-fi`
+fi
+```
 
 ## Building
 
@@ -45,7 +47,8 @@ Any input on how to improve the building is welcome.
 
 For testing, a qemu-vm was used under debian, built with the following command:
 
-` virt-install \
+``` 
+virt-install \
 
   --name "grub-test-trixie-jgru" \
 
@@ -71,13 +74,15 @@ For testing, a qemu-vm was used under debian, built with the following command:
   
   --description "VM for GRUB and TPM testing from debootstrap" \
   
-  --boot uefi ` 
+  --boot uefi
+``` 
 
 For the command sequence in the example, the recorded strings (from tpm2_eventlog /sys/kernel/security/tpm0/binary_bios_measurements | grep grub_cmd):
 
 with masktpm and autoretry=2:
 
-`    String: "grub_cmd: maskverify\0"
+```    
+    String: "grub_cmd: maskverify\0"
     String: "grub_cmd: set comp=\0"
     String: "grub_cmd: maskverify ([012])xy\0"
     String: "grub_cmd: regexp --set comp ([012])x  xy \0"
@@ -92,11 +97,13 @@ with masktpm and autoretry=2:
     String: "grub_cmd: insmod ext2\0"
     String: "grub_cmd: search --no-floppy --fs-uuid --set=root ed836c32-61ef-4152-ae28-4d62f01b84cd\0"
     String: "grub_cmd: linux /boot/vmlinuz-6.12.94+deb13-amd64 root=UUID=ed836c32-61ef-4152-ae28-4d62f01b84cd ro quiet\0"
-    String: "grub_cmd: initrd /boot\0"` 
+    String: "grub_cmd: initrd /boot\0"
+``` 
 
     Without the first maskverify command (which activates the mechanism, see below):
     
-`    String: "grub_cmd: set comp=\0"
+```    
+    String: "grub_cmd: set comp=\0"
     String: "grub_cmd: maskverify ([012])xy\0"
     String: "grub_cmd: regexp --set comp ([012])x 2xy \0"
     String: "grub_cmd: set incd=exceeded\0"
@@ -111,7 +118,8 @@ with masktpm and autoretry=2:
     String: "grub_cmd: search --no-floppy --fs-uuid --set=root ed836c32-61ef-4152-ae28-4d62f01b84cd\0"
     String: "grub_cmd: linux /boot/vmlinuz-6.12.94+deb13-amd64 root=UUID=ed836c32-61ef-4152-ae28-4d62f01b84cd ro quiet\0"
     String: "grub_cmd: initrd /boot/initrd.img-6.12.94+deb13-amd64\0"
-    String: "grub_cmd: boot\0"`
+    String: "grub_cmd: boot\0"
+```
 
     As can be seen, in the two lines with regexp, that test and increment the autoretry variable, 
     in the second case the variable value shows up, in the first it does not. 
